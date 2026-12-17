@@ -332,7 +332,10 @@ def write_png(path, pixels):
 def main():
     draw()
     pixels = downsample()
-    out = "/output/entry.png" if os.path.isdir("/output") else "entry.png"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or (
+        "/output" if os.path.isdir("/output") else ".")
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "entry.png")
     size = write_png(out, pixels)
     print(f"wrote {out}: 1024x1024, {size} bytes")
 
